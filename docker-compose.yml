@@ -18,9 +18,12 @@ services:
 
   mod-manager:
     build: ./mod-manager
+    command: node --watch server.js
     ports:
       - "3000:3000"
     volumes:
+      - ./mod-manager/server.js:/app/server.js
+      - ./mod-manager/public:/app/public
       - ./mods:/app/mods
       - /var/run/docker.sock:/var/run/docker.sock
       - data:/app/data

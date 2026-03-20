@@ -39,10 +39,97 @@
     .btn-restart {
       background: #f39c12; color: #1a1a2e; border: none; cursor: pointer;
       padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
-      margin-left: auto; white-space: nowrap;
+      white-space: nowrap;
     }
     .btn-restart:hover { background: #e67e22; }
     .btn-restart:disabled { opacity: 0.5; cursor: not-allowed; }
+    .server-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn-start,
+    .btn-stop {
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .btn-start { background: #2ecc71; color: #12291b; }
+    .btn-stop { background: #e74c3c; color: #fff; }
+    .btn-start:hover { background: #27ae60; }
+    .btn-stop:hover { background: #c0392b; }
+    .btn-start:disabled,
+    .btn-stop:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .console-panel {
+      background: #111c30;
+      border: 1px solid #243b60;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .console-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .console-head h3 {
+      font-size: 0.95rem;
+      color: #93f5bb;
+    }
+    .console-status {
+      font-size: 0.78rem;
+      color: #8aa2c9;
+    }
+    .console-log {
+      background: #091427;
+      border: 1px solid #1d3558;
+      border-radius: 8px;
+      min-height: 180px;
+      max-height: 320px;
+      overflow: auto;
+      padding: 0.75rem;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #d3e5ff;
+      margin-bottom: 0.75rem;
+    }
+    .console-line.system { color: #84b8ff; }
+    .console-line.error { color: #ff8f8f; }
+    .console-line.cmd { color: #9ff0a7; }
+    .console-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .console-input {
+      flex: 1;
+      min-width: 240px;
+      background: #0d1b2a;
+      color: #e5f0ff;
+      border: 1px solid #2a3d62;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      outline: none;
+      font-size: 0.88rem;
+    }
+    .console-input:focus { border-color: #7bed9f; }
 
     /* Drop zone */
     .drop-zone {
@@ -57,6 +144,34 @@
     }
     .drop-zone label:hover { background: #55efc4; }
     .drop-zone p { margin-top: 0.5rem; color: #888; font-size: 0.9rem; }
+    .upload-progress {
+      margin-top: 0.8rem;
+      display: none;
+      text-align: left;
+    }
+    .upload-progress.show { display: block; }
+    .upload-progress .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      font-size: 0.8rem;
+      color: #9ed4b2;
+    }
+    .upload-progress .bar {
+      width: 100%;
+      height: 10px;
+      background: #0d1b2a;
+      border: 1px solid #2c4d40;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .upload-progress .fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #26de81, #7bed9f);
+      transition: width 0.15s ease-out;
+    }
 
     /* Lists */
     .list { list-style: none; }
@@ -75,6 +190,7 @@
     .btn-toggle { background: #f39c12; color: #1a1a2e; }
     .btn-toggle.on { background: #2ecc71; }
     .btn-delete { background: #e74c3c; color: #fff; }
+    .btn-download { background: #16a085; color: #fff; }
     .btn-edit { background: #3498db; color: #fff; }
     .btn-rename { background: #9b59b6; color: #fff; }
     .btn-action { background: #7bed9f; color: #1a1a2e; }
@@ -102,6 +218,226 @@
     .fm-toolbar {
       display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;
     }
+
+    .fm-nav {
+      display: flex; gap: 0.5rem; margin-bottom: 0.8rem; align-items: center; flex-wrap: wrap;
+    }
+    .fm-nav .btn-nav {
+      min-width: 2.25rem;
+      background: #21355b;
+      color: #d6e4ff;
+    }
+    .fm-nav .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: none;
+    }
+    .fm-address {
+      flex: 1;
+      min-width: 220px;
+      background: #0d1b2a;
+      color: #d9e8ff;
+      border: 1px solid #2a3d62;
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      outline: none;
+      font-size: 0.9rem;
+    }
+    .fm-address:focus { border-color: #7bed9f; }
+
+    .file-header {
+      display: none;
+      grid-template-columns: 34px 38px minmax(180px, 2fr) minmax(90px, 1fr) minmax(90px, 1fr) minmax(150px, 1.2fr);
+      gap: 0.3rem;
+      align-items: center;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8ea4cc;
+      padding: 0.4rem 0.7rem;
+      margin-bottom: 0.4rem;
+      background: #121f37;
+      border-radius: 8px;
+    }
+    .file-header.show { display: grid; }
+    .file-header button {
+      background: transparent;
+      color: inherit;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.8rem;
+      text-transform: inherit;
+      letter-spacing: inherit;
+    }
+
+    #file-list.fm-view-details .list-item {
+      display: grid;
+      grid-template-columns: 34px 38px minmax(180px, 2fr) minmax(90px, 1fr) minmax(90px, 1fr) minmax(150px, 1.2fr) auto;
+      gap: 0.3rem;
+      align-items: center;
+      margin-bottom: 0.25rem;
+      padding: 0.45rem 0.7rem;
+    }
+    #file-list.fm-view-list .list-item {
+      padding: 0.5rem 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+    #file-list.fm-view-icons {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.5rem;
+    }
+    #file-list.fm-view-icons .list-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      min-height: 105px;
+      gap: 0.3rem;
+      padding: 0.6rem 0.4rem;
+    }
+    #file-list.fm-view-icons .item-name {
+      flex: unset;
+      width: 100%;
+      font-size: 0.82rem;
+      line-height: 1.2;
+      max-height: 2.4em;
+      overflow: hidden;
+    }
+    #file-list.fm-view-icons .item-type,
+    #file-list.fm-view-icons .item-size,
+    #file-list.fm-view-icons .item-modified,
+    #file-list.fm-view-icons .btn-rename,
+    #file-list.fm-view-icons .btn-delete,
+    #file-list.fm-view-icons .btn-download,
+    #file-list.fm-view-icons .row-check {
+      display: none;
+    }
+    #file-list.fm-view-list .item-type,
+    #file-list.fm-view-list .item-modified,
+    #file-list.fm-view-list .row-check {
+      display: none;
+    }
+
+    .row-check { justify-self: center; }
+    .item-type,
+    .item-modified { color: #9db1d8; font-size: 0.82rem; white-space: nowrap; }
+
+    .list-item.selected {
+      background: #1a3a6e;
+      outline: 1px solid #7bed9f;
+    }
+    .list-item.cut-pending {
+      opacity: 0.55;
+    }
+    .list-item.drop-target {
+      outline: 2px dashed #7bed9f;
+      background: #2a4d7e;
+    }
+
+    .inline-rename {
+      width: 100%;
+      background: #0d1b2a;
+      color: #e8f2ff;
+      border: 1px solid #6aa6ff;
+      border-radius: 5px;
+      padding: 0.2rem 0.35rem;
+      outline: none;
+      font-size: 0.88rem;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2a3d62;
+    }
+    .view-toggle button {
+      border-radius: 0;
+      border-right: 1px solid #2a3d62;
+      background: #10243f;
+      color: #cde2ff;
+      padding: 0.3rem 0.55rem;
+    }
+    .view-toggle button:last-child { border-right: none; }
+    .view-toggle button.active { background: #2b528f; color: #e9f4ff; }
+
+    .help-pop {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.4rem);
+      background: #10243f;
+      border: 1px solid #2a3d62;
+      border-radius: 8px;
+      padding: 0.6rem;
+      z-index: 120;
+      width: 240px;
+      display: none;
+      font-size: 0.82rem;
+      color: #d7e8ff;
+      box-shadow: 0 8px 24px #0008;
+    }
+    .help-pop.show { display: block; }
+    .help-pop ul { list-style: none; }
+    .help-pop li { margin-bottom: 0.35rem; }
+
+    .fm-context-menu {
+      position: fixed;
+      display: none;
+      min-width: 185px;
+      background: #11294a;
+      border: 1px solid #2e4d7d;
+      border-radius: 8px;
+      z-index: 200;
+      padding: 0.25rem;
+      box-shadow: 0 10px 30px #0008;
+    }
+    .fm-context-menu.show { display: block; }
+    .fm-context-menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #dceaff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.5rem;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .fm-context-menu button:hover { background: #2a4672; }
+    .fm-context-menu button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .confirm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0009;
+      z-index: 180;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .confirm-overlay.show { display: flex; }
+    .confirm-box {
+      width: 100%;
+      max-width: 420px;
+      background: #152947;
+      border: 1px solid #2c4d7e;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .confirm-msg { color: #d9e8ff; margin-bottom: 0.9rem; line-height: 1.45; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 0.45rem; }
+    .btn-confirm { background: #2ecc71; color: #102020; }
+    .btn-cancel { background: #57647f; color: #fff; }
+    .btn-alt { background: #3498db; color: #fff; display: none; }
+
+    .fm-help-wrap { position: relative; margin-left: auto; }
 
     .file-item { cursor: default; }
     .file-item.dir { cursor: pointer; }
@@ -148,7 +484,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>&#9878; MC Server Manager</h1>
+    <h1>&#9878; MC Server ManagerWAWAHWHAHWHAHWHAHWAHWHAHWHAHWHWHAW</h1>
 
     <div class="server-panel">
       <div class="server-indicator" id="server-dot"></div>
@@ -161,7 +497,23 @@
         <div class="stat"><div class="label">Version</div><div class="value" id="server-version">-</div></div>
         <div class="stat"><div class="label">Latency</div><div class="value" id="server-latency">-</div></div>
       </div>
-      <button class="btn-restart" id="btn-restart" onclick="restartServer()">Restart Server</button>
+      <div class="server-actions">
+        <button class="btn-start" id="btn-start" onclick="startServer()">Start Server</button>
+        <button class="btn-stop" id="btn-stop" onclick="stopServer()">Stop Server</button>
+        <button class="btn-restart" id="btn-restart" onclick="restartServer()">Restart Server</button>
+      </div>
+    </div>
+
+    <div class="console-panel">
+      <div class="console-head">
+        <h3>Realtime Server Logs</h3>
+        <div class="console-status" id="console-status">Connecting...</div>
+      </div>
+      <div class="console-log" id="console-log"></div>
+      <div class="console-form">
+        <input class="console-input" id="command-input" type="text" placeholder="Type a Minecraft command, e.g. say Hello" />
+        <button class="btn btn-action" id="btn-send-command" onclick="sendServerCommand()">Send Command</button>
+      </div>
     </div>
 
     <div class="tabs">
@@ -184,13 +536,46 @@
       <div class="drop-zone" id="file-drop">
         <label for="file-input">Upload files</label>
         <input type="file" id="file-input" multiple />
-        <p>or drag &amp; drop files into current directory</p>
+        <p>or drag &amp; drop files/folders into current directory</p>
+        <div class="upload-progress" id="file-upload-progress">
+          <div class="meta">
+            <span id="file-upload-text">Uploading...</span>
+            <span id="file-upload-percent">0%</span>
+          </div>
+          <div class="bar"><div class="fill" id="file-upload-fill"></div></div>
+        </div>
+      </div>
+      <div class="fm-nav">
+        <button class="btn btn-nav" id="btn-back" title="Back">&#8592;</button>
+        <button class="btn btn-nav" id="btn-forward" title="Forward">&#8594;</button>
+        <button class="btn btn-nav" id="btn-up" title="Up">&#8593;</button>
+        <input class="fm-address" id="fm-address" type="text" spellcheck="false" />
       </div>
       <div class="breadcrumb" id="breadcrumb"></div>
       <div class="fm-toolbar">
         <button class="btn btn-action" onclick="createNewFile()">+ New File</button>
         <button class="btn btn-action" onclick="createNewFolder()">+ New Folder</button>
+        <button class="btn btn-action" onclick="downloadSelected()">Download Selected</button>
+        <div class="view-toggle" id="view-toggle">
+          <button class="btn" data-view="details">Details</button>
+          <button class="btn" data-view="list">List</button>
+          <button class="btn" data-view="icons">Icons</button>
+        </div>
+        <div class="fm-help-wrap">
+          <button class="btn btn-action" id="btn-shortcuts" title="Keyboard shortcuts">?</button>
+          <div class="help-pop" id="shortcut-pop">
+            <ul>
+              <li>Enter: Open selected</li>
+              <li>Ctrl+A: Select all</li>
+              <li>Ctrl+C / Ctrl+X / Ctrl+V</li>
+              <li>Delete: Delete selection</li>
+              <li>F2: Rename selected</li>
+              <li>Escape: Clear selection / close menus</li>
+            </ul>
+          </div>
+        </div>
       </div>
+      <div class="file-header" id="file-header"></div>
       <ul class="list" id="file-list"></ul>
     </div>
   </div>
@@ -206,6 +591,19 @@
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
+
+  <div class="confirm-overlay" id="fm-confirm">
+    <div class="confirm-box">
+      <div class="confirm-msg" id="fm-confirm-msg">Are you sure?</div>
+      <div class="confirm-actions">
+        <button class="btn btn-alt" id="fm-confirm-alt">Alternate</button>
+        <button class="btn btn-cancel" id="fm-confirm-cancel">Cancel</button>
+        <button class="btn btn-confirm" id="fm-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fm-context-menu" id="fm-context-menu"></div>
 
   <div class="toast" id="toast"></div>
 
@@ -224,6 +622,148 @@
     }
     function esc(s) {
       return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+
+    function setServerButtons(state) {
+      const startBtn = $("btn-start");
+      const stopBtn = $("btn-stop");
+      const restartBtn = $("btn-restart");
+
+      if (!startBtn || !stopBtn || !restartBtn) return;
+
+      if (state === "online") {
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        restartBtn.disabled = false;
+        return;
+      }
+      if (state === "offline") {
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        restartBtn.disabled = true;
+        return;
+      }
+
+      // Unknown/reachable error: allow manual recovery actions.
+      startBtn.disabled = false;
+      stopBtn.disabled = false;
+      restartBtn.disabled = false;
+    }
+
+    let logEventSource = null;
+    let logEverConnected = false;
+    let lastDisconnectNoticeAt = 0;
+
+    function appendConsoleLine(text, type = "") {
+      const log = $("console-log");
+      if (!log) return;
+
+      const line = document.createElement("div");
+      line.className = `console-line ${type}`.trim();
+      line.textContent = text;
+      log.appendChild(line);
+
+      while (log.childElementCount > 900) {
+        log.removeChild(log.firstChild);
+      }
+
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function setConsoleStatus(text) {
+      const el = $("console-status");
+      if (el) el.textContent = text;
+    }
+
+    function connectLogStream() {
+      if (logEventSource) {
+        logEventSource.close();
+        logEventSource = null;
+      }
+
+      setConsoleStatus("Connecting...");
+      const es = new EventSource("/api/logs/stream");
+      logEventSource = es;
+
+      es.addEventListener("status", (evt) => {
+        try {
+          const payload = JSON.parse(evt.data);
+          setConsoleStatus(payload.message || "Connected");
+          if (payload.message) appendConsoleLine(`[status] ${payload.message}`, "system");
+        } catch {
+          setConsoleStatus("Connected");
+        }
+      });
+
+      es.addEventListener("log", (evt) => {
+        try {
+          const payload = JSON.parse(evt.data);
+          if (payload.line) appendConsoleLine(payload.line);
+        } catch {
+          appendConsoleLine(evt.data || "[log parse error]");
+        }
+      });
+
+      es.addEventListener("error", (evt) => {
+        try {
+          const payload = evt?.data ? JSON.parse(evt.data) : null;
+          if (payload?.error) appendConsoleLine(`[error] ${payload.error}`, "error");
+        } catch {
+          // no-op
+        }
+      });
+
+      es.onerror = () => {
+        setConsoleStatus("Disconnected (reconnecting...)");
+        const now = Date.now();
+        if (now - lastDisconnectNoticeAt > 10000) {
+          appendConsoleLine("[status] Log stream disconnected", "system");
+          lastDisconnectNoticeAt = now;
+        }
+      };
+
+      es.onopen = () => {
+        setConsoleStatus("Connected");
+        if (!logEverConnected) {
+          appendConsoleLine("[status] Log stream connected", "system");
+          logEverConnected = true;
+        }
+      };
+    }
+
+    async function sendServerCommand() {
+      const input = $("command-input");
+      const btn = $("btn-send-command");
+      if (!input || !btn) return;
+
+      const command = input.value.trim();
+      if (!command) return;
+
+      btn.disabled = true;
+      appendConsoleLine(`> ${command}`, "cmd");
+      try {
+        const res = await fetch("/api/command", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ command }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          appendConsoleLine(`[error] ${data.error || "Command failed"}`, "error");
+          toast(data.error || "Command failed");
+          return;
+        }
+
+        appendConsoleLine(`[ok] ${data.message || "Command sent"}`, "system");
+        if (data.output) appendConsoleLine(data.output, "system");
+        input.value = "";
+      } catch (err) {
+        appendConsoleLine(`[error] ${err.message}`, "error");
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
+        input.focus();
+      }
     }
 
     // ---- Tabs ----
@@ -248,30 +788,88 @@
           $("server-players").textContent = `${d.players.online} / ${d.players.max}`;
           $("server-version").textContent = d.version;
           $("server-latency").textContent = `${d.latency}ms`;
+          setServerButtons("online");
         } else {
           $("server-dot").classList.remove("online");
           $("server-status").textContent = "Offline";
           $("server-players").textContent = $("server-version").textContent = $("server-latency").textContent = "-";
+          setServerButtons("offline");
         }
       } catch {
         $("server-dot").classList.remove("online");
         $("server-status").textContent = "Unreachable";
+        setServerButtons("unknown");
       }
     }
     loadServerStatus();
     setInterval(loadServerStatus, 10000);
+    connectLogStream();
+
+    async function serverAction({ endpoint, buttonId, pendingText, resetText, confirmText }) {
+      const btn = $(buttonId);
+      if (!btn) return;
+      if (confirmText && !confirm(confirmText)) return;
+
+      const startBtn = $("btn-start");
+      const stopBtn = $("btn-stop");
+      const restartBtn = $("btn-restart");
+      const previous = {
+        start: startBtn ? startBtn.disabled : null,
+        stop: stopBtn ? stopBtn.disabled : null,
+        restart: restartBtn ? restartBtn.disabled : null,
+      };
+
+      if (startBtn) startBtn.disabled = true;
+      if (stopBtn) stopBtn.disabled = true;
+      if (restartBtn) restartBtn.disabled = true;
+      btn.textContent = pendingText;
+
+      try {
+        const res = await fetch(endpoint, { method: "POST" });
+        const d = await res.json();
+        toast(d.message || d.error || "Request complete");
+      } catch (e) {
+        toast("Error: " + e.message);
+      }
+
+      setTimeout(() => {
+        btn.textContent = resetText;
+        if (startBtn) startBtn.disabled = previous.start;
+        if (stopBtn) stopBtn.disabled = previous.stop;
+        if (restartBtn) restartBtn.disabled = previous.restart;
+        loadServerStatus();
+      }, 6000);
+    }
+
+    // ---- Start/Stop/Restart ----
+    async function startServer() {
+      await serverAction({
+        endpoint: "/api/start",
+        buttonId: "btn-start",
+        pendingText: "Starting...",
+        resetText: "Start Server",
+      });
+    }
+
+    async function stopServer() {
+      await serverAction({
+        endpoint: "/api/stop",
+        buttonId: "btn-stop",
+        pendingText: "Stopping...",
+        resetText: "Stop Server",
+        confirmText: "Stop the Minecraft server?",
+      });
+    }
 
     // ---- Restart ----
     async function restartServer() {
-      const btn = $("btn-restart");
-      if (!confirm("Restart the Minecraft server?")) return;
-      btn.disabled = true; btn.textContent = "Restarting...";
-      try {
-        const res = await fetch("/api/restart", { method: "POST" });
-        const d = await res.json();
-        toast(d.message || d.error);
-      } catch (e) { toast("Error: " + e.message); }
-      setTimeout(() => { btn.disabled = false; btn.textContent = "Restart Server"; loadServerStatus(); }, 8000);
+      await serverAction({
+        endpoint: "/api/restart",
+        buttonId: "btn-restart",
+        pendingText: "Restarting...",
+        resetText: "Restart Server",
+        confirmText: "Restart the Minecraft server?",
+      });
     }
 
     // ---- Mods ----
@@ -309,74 +907,435 @@
     loadMods();
 
     // ---- File Manager ----
-    let currentPath = "";
-    let editingPath = "";
+    const fm = {
+      currentPath: "",
+      history: [""],
+      historyIndex: 0,
+      selected: new Set(),
+      lastSelectedName: null,
+      clipboard: null,
+      sortBy: localStorage.getItem("fm.sortBy") || "name",
+      sortDir: localStorage.getItem("fm.sortDir") || "asc",
+      viewMode: localStorage.getItem("fm.viewMode") || "details",
+      items: [],
+      editingPath: "",
+      renamingName: null,
+      isUploading: false,
+    };
+
+    function normalizePath(p) {
+      if (p == null) return "";
+      let rel = String(p).trim().replace(/\\/g, "/");
+      if (!rel || rel === "/" || rel === ".") return "";
+      if (rel.toLowerCase() === "/data" || rel.toLowerCase() === "data") return "";
+      if (rel.toLowerCase().startsWith("/data/")) rel = rel.slice(6);
+      else if (rel.toLowerCase().startsWith("data/")) rel = rel.slice(5);
+      rel = rel.replace(/^\/+/, "");
+      rel = rel.replace(/\/+/g, "/");
+      rel = rel.replace(/\/$/, "");
+      return rel;
+    }
+
+    function joinRel(base, name) {
+      const b = normalizePath(base);
+      const n = String(name || "").replace(/^\/+/, "");
+      if (!n) return b;
+      return b ? `${b}/${n}` : n;
+    }
+
+    function getParentPath(p) {
+      const parts = normalizePath(p).split("/").filter(Boolean);
+      parts.pop();
+      return parts.length ? parts.join("/") : "";
+    }
+
+    function getDisplayPath() {
+      return fm.currentPath ? `/data/${fm.currentPath}` : "/data";
+    }
+
+    function getRawAddressPath() {
+      return fm.currentPath ? `/${fm.currentPath}` : "/";
+    }
+
+    function toDataDisplayPath(relPath) {
+      const normalized = normalizePath(relPath);
+      return normalized ? `/data/${normalized}` : "/data";
+    }
+
+    function updateAddressBar(useRaw = false) {
+      const addr = $("fm-address");
+      if (!addr) return;
+      addr.value = useRaw ? getRawAddressPath() : getDisplayPath();
+    }
+
+    function formatModified(value) {
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return "-";
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function itemTypeLabel(item) {
+      if (item.isDirectory) return "Folder";
+      const ext = item.name.includes(".") ? item.name.split(".").pop().toLowerCase() : "";
+      return ext ? `${ext.toUpperCase()} file` : "File";
+    }
+
+    function fileIcon(item) {
+      if (item.isDirectory) return "&#128193;";
+      const ext = item.name.includes(".") ? item.name.split(".").pop().toLowerCase() : "";
+      if (ext === "jar") return "&#9881;&#65039;";
+      if (ext === "json") return "{}";
+      if (ext === "txt" || ext === "log") return "&#128221;";
+      if (ext === "png" || ext === "jpg" || ext === "jpeg" || ext === "gif" || ext === "webp") return "&#128444;&#65039;";
+      if (ext === "zip" || ext === "tar" || ext === "gz" || ext === "7z") return "&#128230;";
+      return "&#128196;";
+    }
+
+    function isFilesPanelActive() {
+      return $("panel-files").classList.contains("active");
+    }
+
+    function clearSelection(resetAnchor = true) {
+      fm.selected.clear();
+      if (resetAnchor) fm.lastSelectedName = null;
+      updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+      document.querySelectorAll("#file-list .file-item").forEach((row) => {
+        const name = row.dataset.name;
+        row.classList.toggle("selected", fm.selected.has(name));
+        const shouldDim = !!(fm.clipboard && fm.clipboard.mode === "cut" && fm.clipboard.sourcePath === fm.currentPath && fm.clipboard.items.includes(name));
+        row.classList.toggle("cut-pending", shouldDim);
+      });
+
+      const checkAll = $("check-all-items");
+      if (checkAll) {
+        const allCount = fm.items.length;
+        checkAll.checked = allCount > 0 && fm.selected.size === allCount;
+        checkAll.indeterminate = fm.selected.size > 0 && fm.selected.size < allCount;
+      }
+    }
+
+    function rowSelectRange(targetName) {
+      if (!fm.lastSelectedName) {
+        fm.selected.clear();
+        fm.selected.add(targetName);
+        fm.lastSelectedName = targetName;
+        return;
+      }
+      const names = fm.items.map((i) => i.name);
+      const from = names.indexOf(fm.lastSelectedName);
+      const to = names.indexOf(targetName);
+      if (from < 0 || to < 0) {
+        fm.selected.clear();
+        fm.selected.add(targetName);
+        fm.lastSelectedName = targetName;
+        return;
+      }
+      fm.selected.clear();
+      const start = Math.min(from, to);
+      const end = Math.max(from, to);
+      for (let i = start; i <= end; i += 1) fm.selected.add(names[i]);
+    }
+
+    function selectAllItems() {
+      fm.selected = new Set(fm.items.map((i) => i.name));
+      fm.lastSelectedName = fm.items.length ? fm.items[fm.items.length - 1].name : null;
+      updateSelectionUI();
+    }
 
     function renderBreadcrumb() {
-      const parts = currentPath.split("/").filter(Boolean);
-      let html = `<a onclick="navigateTo('')">/data</a>`;
-      let cum = "";
+      const parts = fm.currentPath.split("/").filter(Boolean);
+      const crumb = $("breadcrumb");
+      crumb.innerHTML = "";
+
+      const root = document.createElement("a");
+      root.textContent = "/data";
+      root.href = "#";
+      root.addEventListener("click", (e) => { e.preventDefault(); navigateTo("", true); });
+      crumb.appendChild(root);
+
+      let cumulative = "";
       for (const p of parts) {
-        cum += "/" + p;
-        html += `<span>/</span><a onclick="navigateTo('${esc(cum)}')">${esc(p)}</a>`;
+        const sep = document.createElement("span");
+        sep.textContent = "/";
+        crumb.appendChild(sep);
+
+        cumulative = cumulative ? `${cumulative}/${p}` : p;
+        const link = document.createElement("a");
+        link.textContent = p;
+        link.href = "#";
+        const target = cumulative;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          navigateTo(target, true);
+        });
+        crumb.appendChild(link);
       }
-      $("breadcrumb").innerHTML = html;
+    }
+
+    function renderHeader() {
+      const header = $("file-header");
+      if (fm.viewMode !== "details") {
+        header.classList.remove("show");
+        header.innerHTML = "";
+        return;
+      }
+      header.classList.add("show");
+      const arrow = fm.sortDir === "asc" ? "&#9650;" : "&#9660;";
+      const mark = (key) => (fm.sortBy === key ? ` ${arrow}` : "");
+      header.innerHTML = `
+        <input type="checkbox" id="check-all-items" title="Select all" />
+        <span>Icon</span>
+        <button data-sort="name">Name${mark("name")}</button>
+        <button data-sort="type">Type${mark("type")}</button>
+        <button data-sort="size">Size${mark("size")}</button>
+        <button data-sort="modified">Modified${mark("modified")}</button>
+      `;
+
+      header.querySelectorAll("button[data-sort]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.sort;
+          if (fm.sortBy === key) fm.sortDir = fm.sortDir === "asc" ? "desc" : "asc";
+          else {
+            fm.sortBy = key;
+            fm.sortDir = key === "name" ? "asc" : "desc";
+          }
+          localStorage.setItem("fm.sortBy", fm.sortBy);
+          localStorage.setItem("fm.sortDir", fm.sortDir);
+          loadFiles();
+        });
+      });
+
+      const checkAll = $("check-all-items");
+      checkAll.addEventListener("change", () => {
+        if (checkAll.checked) selectAllItems();
+        else clearSelection();
+      });
+    }
+
+    function renderNavButtons() {
+      $("btn-back").disabled = fm.historyIndex <= 0;
+      $("btn-forward").disabled = fm.historyIndex >= fm.history.length - 1;
+      $("btn-up").disabled = !fm.currentPath;
+    }
+
+    function renderViewButtons() {
+      document.querySelectorAll("#view-toggle button[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === fm.viewMode);
+      });
+    }
+
+    function createRow(item) {
+      const row = document.createElement("li");
+      row.className = "list-item file-item" + (item.isDirectory ? " dir" : "");
+      row.dataset.name = item.name;
+      row.dataset.isDirectory = item.isDirectory ? "1" : "0";
+      row.draggable = true;
+
+      row.innerHTML = `
+        <input class="row-check" type="checkbox" ${fm.selected.has(item.name) ? "checked" : ""} />
+        <span class="file-icon">${fileIcon(item)}</span>
+        <span class="item-name">${esc(item.name)}</span>
+        <span class="item-type">${esc(itemTypeLabel(item))}</span>
+        <span class="item-size">${item.isDirectory ? "" : formatSize(item.size)}</span>
+        <span class="item-modified">${formatModified(item.modified)}</span>
+      `;
+
+      const renameBtn = document.createElement("button");
+      renameBtn.className = "btn btn-rename";
+      renameBtn.textContent = "Rename";
+      renameBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!fm.selected.has(item.name)) {
+          fm.selected.clear();
+          fm.selected.add(item.name);
+          fm.lastSelectedName = item.name;
+          updateSelectionUI();
+        }
+        startInlineRename(item.name);
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn btn-delete";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!fm.selected.has(item.name)) {
+          fm.selected.clear();
+          fm.selected.add(item.name);
+          fm.lastSelectedName = item.name;
+        }
+        updateSelectionUI();
+        await deleteSelected();
+      });
+
+      const downloadBtn = document.createElement("button");
+      downloadBtn.className = "btn btn-download";
+      downloadBtn.textContent = "Download";
+      downloadBtn.disabled = !!item.isDirectory;
+      downloadBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        downloadSingle(item.name);
+      });
+
+      row.appendChild(renameBtn);
+      row.appendChild(delBtn);
+      row.appendChild(downloadBtn);
+
+      const rowCheck = row.querySelector(".row-check");
+      rowCheck.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (rowCheck.checked) fm.selected.add(item.name);
+        else fm.selected.delete(item.name);
+        fm.lastSelectedName = item.name;
+        updateSelectionUI();
+      });
+
+      row.addEventListener("click", (e) => handleRowClick(e, item));
+      row.addEventListener("dblclick", () => openItem(item));
+      row.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        if (!fm.selected.has(item.name)) {
+          fm.selected.clear();
+          fm.selected.add(item.name);
+          fm.lastSelectedName = item.name;
+          updateSelectionUI();
+        }
+        showContextMenu(e.clientX, e.clientY, "row", item);
+      });
+
+      row.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", JSON.stringify({ name: item.name, sourcePath: joinRel(fm.currentPath, item.name) }));
+        e.dataTransfer.effectAllowed = "move";
+      });
+
+      if (item.isDirectory) {
+        row.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          row.classList.add("drop-target");
+        });
+        row.addEventListener("dragleave", () => row.classList.remove("drop-target"));
+        row.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          row.classList.remove("drop-target");
+          try {
+            const payload = JSON.parse(e.dataTransfer.getData("text/plain") || "{}");
+            if (!payload.name || !payload.sourcePath) return;
+            const targetDir = joinRel(fm.currentPath, item.name);
+            const destPath = joinRel(targetDir, payload.name);
+            if (payload.sourcePath === destPath) return;
+            const res = await fetch("/api/files/move", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ sourcePath: payload.sourcePath, destPath }),
+            });
+            const d = await res.json();
+            if (!res.ok) toast(d.error || "Move failed");
+            else toast(d.message || "Moved");
+            loadFiles();
+          } catch {
+            toast("Invalid drag payload");
+          }
+        });
+      }
+
+      return row;
+    }
+
+    function handleRowClick(e, item) {
+      const isCtrl = e.ctrlKey || e.metaKey;
+      if (e.shiftKey) {
+        rowSelectRange(item.name);
+      } else if (isCtrl) {
+        if (fm.selected.has(item.name)) fm.selected.delete(item.name);
+        else fm.selected.add(item.name);
+        fm.lastSelectedName = item.name;
+      } else {
+        fm.selected.clear();
+        fm.selected.add(item.name);
+        fm.lastSelectedName = item.name;
+      }
+      updateSelectionUI();
     }
 
     async function loadFiles() {
       renderBreadcrumb();
-      const res = await fetch(`/api/files?path=${encodeURIComponent(currentPath)}`);
-      const items = await res.json();
-      const el = $("file-list");
-      if (items.length === 0) { el.innerHTML = '<li class="empty">Empty directory.</li>'; return; }
+      renderHeader();
+      renderNavButtons();
+      renderViewButtons();
+      updateAddressBar();
 
-      el.innerHTML = "";
-      // Back button if not at root
-      if (currentPath) {
-        const backLi = document.createElement("li");
-        backLi.className = "list-item file-item dir";
-        backLi.innerHTML = `<span class="file-icon">&#11013;</span><span class="item-name">..</span><span class="item-size"></span>`;
-        backLi.addEventListener("click", () => {
-          const parts = currentPath.split("/").filter(Boolean);
-          parts.pop();
-          navigateTo(parts.length ? "/" + parts.join("/") : "");
-        });
-        el.appendChild(backLi);
+      const query = new URLSearchParams({
+        path: fm.currentPath,
+        sortBy: fm.sortBy,
+        sortDir: fm.sortDir,
+      });
+      const res = await fetch(`/api/files?${query.toString()}`);
+      const items = await res.json();
+      if (!res.ok) {
+        toast(items.error || "Failed to load files");
+        return;
       }
 
-      items.forEach((f) => {
-        const li = document.createElement("li");
-        const ep = currentPath + "/" + f.name;
-        li.className = "list-item file-item" + (f.isDirectory ? " dir" : "");
-        li.innerHTML = `
-          <span class="file-icon">${f.isDirectory ? "&#128193;" : "&#128196;"}</span>
-          <span class="item-name">${esc(f.name)}</span>
-          <span class="item-size">${f.isDirectory ? "" : formatSize(f.size)}</span>`;
-
-        const renameBtn = document.createElement("button");
-        renameBtn.className = "btn btn-rename";
-        renameBtn.textContent = "Rename";
-        renameBtn.addEventListener("click", (e) => { e.stopPropagation(); renameEntry(ep, f.name); });
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "btn btn-delete";
-        delBtn.textContent = "Delete";
-        delBtn.addEventListener("click", (e) => { e.stopPropagation(); deleteFile(ep, f.name); });
-
-        li.appendChild(renameBtn);
-        li.appendChild(delBtn);
-
-        if (f.isDirectory) {
-          li.addEventListener("click", () => navigateTo(ep));
-        } else {
-          li.addEventListener("click", () => openFile(ep));
-        }
-
-        el.appendChild(li);
+      fm.items = Array.isArray(items) ? items : [];
+      fm.selected.forEach((name) => {
+        if (!fm.items.find((i) => i.name === name)) fm.selected.delete(name);
       });
+
+      const el = $("file-list");
+      el.className = `list fm-view-${fm.viewMode}`;
+      el.innerHTML = "";
+
+      if (fm.items.length === 0) {
+        el.innerHTML = '<li class="empty">Empty directory.</li>';
+        updateSelectionUI();
+        return;
+      }
+
+      for (const item of fm.items) {
+        el.appendChild(createRow(item));
+      }
+      updateSelectionUI();
     }
 
-    function navigateTo(p) { currentPath = p; loadFiles(); }
+    async function navigateTo(p, pushHistory = true) {
+      const target = normalizePath(p);
+      if (pushHistory && target !== fm.currentPath) {
+        fm.history = fm.history.slice(0, fm.historyIndex + 1);
+        fm.history.push(target);
+        fm.historyIndex = fm.history.length - 1;
+      }
+      fm.currentPath = target;
+      clearSelection();
+      await loadFiles();
+    }
+
+    function goBack() {
+      if (fm.historyIndex <= 0) return;
+      fm.historyIndex -= 1;
+      navigateTo(fm.history[fm.historyIndex], false);
+    }
+
+    function goForward() {
+      if (fm.historyIndex >= fm.history.length - 1) return;
+      fm.historyIndex += 1;
+      navigateTo(fm.history[fm.historyIndex], false);
+    }
+
+    function goUp() {
+      if (!fm.currentPath) return;
+      navigateTo(getParentPath(fm.currentPath), true);
+    }
+
+    function openItem(item) {
+      const full = joinRel(fm.currentPath, item.name);
+      if (item.isDirectory) navigateTo(full, true);
+      else openFile(full);
+    }
 
     // Open file for editing
     async function openFile(p) {
@@ -385,7 +1344,7 @@
         const d = await res.json();
         if (d.error) { toast(d.error); return; }
 
-        editingPath = p;
+        fm.editingPath = p;
         $("modal-title").textContent = d.name;
         $("modal-save").style.display = "inline-block";
         $("modal-body").innerHTML = `<textarea id="editor">${esc(d.content)}</textarea>`;
@@ -400,7 +1359,7 @@
         const res = await fetch("/api/files/write", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ path: editingPath, content }),
+          body: JSON.stringify({ path: fm.editingPath, content }),
         });
         const d = await res.json();
         toast(d.message || d.error);
@@ -410,23 +1369,310 @@
     function closeModal() {
       $("modal").classList.remove("show");
       $("modal-save").style.display = "none";
-      editingPath = "";
+      fm.editingPath = "";
     }
     $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) closeModal(); });
 
-    // Keyboard shortcut: Ctrl+S to save in editor
-    document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "s" && editingPath) {
-        e.preventDefault();
-        saveFile();
+    function closeConfirmDialog(result = null) {
+      const modal = $("fm-confirm");
+      if (modal._resolver) {
+        modal._resolver(result);
+        modal._resolver = null;
       }
-    });
+      modal.classList.remove("show");
+      $("fm-confirm-alt").style.display = "none";
+      $("fm-confirm-alt").textContent = "Alternate";
+    }
+
+    function showDialog(message, options = { okText: "Confirm", cancelText: "Cancel", altText: null }) {
+      return new Promise((resolve) => {
+        const modal = $("fm-confirm");
+        modal._resolver = resolve;
+        $("fm-confirm-msg").textContent = message;
+        const ok = $("fm-confirm-ok");
+        const cancel = $("fm-confirm-cancel");
+        const alt = $("fm-confirm-alt");
+        ok.textContent = options.okText || "Confirm";
+        cancel.textContent = options.cancelText || "Cancel";
+        if (options.altText) {
+          alt.textContent = options.altText;
+          alt.style.display = "inline-block";
+        } else {
+          alt.style.display = "none";
+        }
+
+        ok.onclick = () => closeConfirmDialog("ok");
+        cancel.onclick = () => closeConfirmDialog("cancel");
+        alt.onclick = () => closeConfirmDialog("alt");
+        modal.classList.add("show");
+      });
+    }
+
+    function hideContextMenu() {
+      const menu = $("fm-context-menu");
+      menu.classList.remove("show");
+      menu.innerHTML = "";
+    }
+
+    function showContextMenu(x, y, kind, item) {
+      const menu = $("fm-context-menu");
+      const hasSel = fm.selected.size > 0;
+      const rows = [];
+
+      if (kind === "row") {
+        rows.push({ label: "Open", disabled: !item || item.isDirectory, action: () => item && openItem(item) });
+        rows.push({ label: "Rename", disabled: fm.selected.size !== 1, action: () => startInlineRename([...fm.selected][0]) });
+        rows.push({ label: "Copy", disabled: !hasSel, action: () => copySelection("copy") });
+        rows.push({ label: "Cut", disabled: !hasSel, action: () => copySelection("cut") });
+        rows.push({ label: "Download", disabled: !hasSel, action: () => downloadSelected() });
+        rows.push({ label: "Delete", disabled: !hasSel, action: () => deleteSelected() });
+        rows.push({ label: "Copy Path", disabled: fm.selected.size !== 1, action: copySelectedPath });
+        rows.push({ label: "Properties", disabled: fm.selected.size !== 1, action: showSelectedProperties });
+      } else {
+        rows.push({ label: "Paste", disabled: !fm.clipboard || !fm.clipboard.items.length, action: () => pasteClipboard() });
+        rows.push({ label: "New File", disabled: false, action: () => createNewFile() });
+        rows.push({ label: "New Folder", disabled: false, action: () => createNewFolder() });
+        rows.push({ label: "Refresh", disabled: false, action: () => loadFiles() });
+      }
+
+      menu.innerHTML = rows.map((r, i) => `<button data-idx="${i}" ${r.disabled ? "disabled" : ""}>${esc(r.label)}</button>`).join("");
+      menu.querySelectorAll("button[data-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const entry = rows[parseInt(btn.dataset.idx, 10)];
+          hideContextMenu();
+          if (entry && !entry.disabled) entry.action();
+        });
+      });
+      menu.style.left = `${x}px`;
+      menu.style.top = `${y}px`;
+      menu.classList.add("show");
+    }
+
+    function getSelectedFullPaths() {
+      return [...fm.selected].map((name) => joinRel(fm.currentPath, name));
+    }
+
+    async function deleteSelected() {
+      if (!fm.selected.size) return;
+      const choice = await showDialog(`Delete ${fm.selected.size} selected item(s)? This cannot be undone.`, {
+        okText: "Delete",
+        cancelText: "Cancel",
+      });
+      if (choice !== "ok") return;
+
+      const paths = getSelectedFullPaths().filter((p) => normalizePath(p) !== "");
+      if (!paths.length) return;
+      const res = await fetch("/api/files/delete-multi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paths }),
+      });
+      const d = await res.json();
+      if (!res.ok) {
+        toast(d.error || "Delete failed");
+        return;
+      }
+      if (d.errors && d.errors.length) toast(`Deleted ${d.deleted}, errors: ${d.errors.length}`);
+      else toast(`Deleted ${d.deleted} item(s)`);
+      clearSelection();
+      loadFiles();
+    }
+
+    function copySelection(mode) {
+      if (!fm.selected.size) return;
+      fm.clipboard = {
+        mode,
+        sourcePath: fm.currentPath,
+        items: [...fm.selected],
+      };
+      updateSelectionUI();
+      toast(`${mode === "copy" ? "Copied" : "Cut"} ${fm.selected.size} item(s)`);
+    }
+
+    async function doCopyMoveItem(mode, sourcePath, destPath) {
+      const endpoint = mode === "copy" ? "/api/files/copy" : "/api/files/move";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sourcePath, destPath }),
+      });
+      const data = await res.json();
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    function conflictRenamePath(destPath) {
+      const parts = destPath.split("/");
+      const name = parts.pop();
+      const dot = name.lastIndexOf(".");
+      const base = dot > 0 ? name.slice(0, dot) : name;
+      const ext = dot > 0 ? name.slice(dot) : "";
+      const candidate = `${base}_copy${ext}`;
+      return normalizePath(parts.length ? `${parts.join("/")}/${candidate}` : candidate);
+    }
+
+    async function pasteClipboard() {
+      if (!fm.clipboard || !fm.clipboard.items.length) return;
+      const { mode, sourcePath, items } = fm.clipboard;
+      let completed = 0;
+      for (const name of items) {
+        const sourcePathFull = joinRel(sourcePath, name);
+        let destPath = joinRel(fm.currentPath, name);
+        if (sourcePathFull === destPath) continue;
+
+        let result = await doCopyMoveItem(mode, sourcePathFull, destPath);
+        if (result.status === 409) {
+          const choice = await showDialog(`"${name}" already exists here.`, {
+            okText: "Overwrite",
+            cancelText: "Skip",
+            altText: "Rename",
+          });
+          if (choice === "cancel") continue;
+          if (choice === "alt") {
+            destPath = conflictRenamePath(destPath);
+            result = await doCopyMoveItem(mode, sourcePathFull, destPath);
+          }
+          if (choice === "ok") {
+            await fetch(`/api/files?path=${encodeURIComponent(destPath)}`, { method: "DELETE" });
+            result = await doCopyMoveItem(mode, sourcePathFull, destPath);
+          }
+        }
+
+        if (result.ok) completed += 1;
+      }
+
+      if (mode === "cut") fm.clipboard = null;
+      updateSelectionUI();
+      toast(`Completed ${completed} operation(s)`);
+      loadFiles();
+    }
+
+    function copySelectedPath() {
+      if (fm.selected.size !== 1) return;
+      const full = [...fm.selected][0];
+      const value = toDataDisplayPath(joinRel(fm.currentPath, full));
+      navigator.clipboard.writeText(value).then(() => toast("Path copied")).catch(() => toast("Clipboard blocked"));
+    }
+
+    function triggerDownloadPath(relPath, displayName) {
+      const link = document.createElement("a");
+      link.href = `/api/files/download?path=${encodeURIComponent(relPath)}`;
+      link.download = displayName || "";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function downloadSingle(name) {
+      const item = fm.items.find((i) => i.name === name);
+      if (!item || item.isDirectory) {
+        toast("Folders are not downloadable yet");
+        return;
+      }
+      triggerDownloadPath(joinRel(fm.currentPath, name), name);
+    }
+
+    async function downloadSelected() {
+      if (!fm.selected.size) {
+        toast("No items selected");
+        return;
+      }
+
+      let downloaded = 0;
+      let skipped = 0;
+      for (const name of fm.selected) {
+        const item = fm.items.find((i) => i.name === name);
+        if (!item || item.isDirectory) {
+          skipped += 1;
+          continue;
+        }
+        triggerDownloadPath(joinRel(fm.currentPath, name), name);
+        downloaded += 1;
+        await new Promise((resolve) => setTimeout(resolve, 90));
+      }
+
+      if (!downloaded) {
+        toast("No files selected to download");
+        return;
+      }
+      if (skipped) toast(`Downloading ${downloaded} file(s), skipped ${skipped} folder(s)`);
+      else toast(`Downloading ${downloaded} file(s)`);
+    }
+
+    function showSelectedProperties() {
+      if (fm.selected.size !== 1) return;
+      const name = [...fm.selected][0];
+      const item = fm.items.find((i) => i.name === name);
+      if (!item) return;
+      const full = joinRel(fm.currentPath, name);
+      $("modal-title").textContent = `Properties: ${name}`;
+      $("modal-save").style.display = "none";
+      $("modal-body").innerHTML = `<pre>Name: ${esc(name)}\nPath: ${esc(toDataDisplayPath(full))}\nType: ${esc(itemTypeLabel(item))}\nSize: ${item.isDirectory ? "-" : formatSize(item.size)}\nModified: ${formatModified(item.modified)}</pre>`;
+      $("modal").classList.add("show");
+    }
+
+    async function commitRename(oldName, newName) {
+      const trimmed = String(newName || "").trim();
+      if (!trimmed || trimmed === oldName) {
+        fm.renamingName = null;
+        loadFiles();
+        return;
+      }
+      const oldPath = joinRel(fm.currentPath, oldName);
+      const newPath = joinRel(fm.currentPath, trimmed);
+      const res = await fetch("/api/files/rename", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ oldPath, newPath }),
+      });
+      const d = await res.json();
+      toast(d.message || d.error || "Rename failed");
+      fm.renamingName = null;
+      await loadFiles();
+      if (res.ok) {
+        fm.selected.clear();
+        fm.selected.add(trimmed);
+        fm.lastSelectedName = trimmed;
+        updateSelectionUI();
+      }
+    }
+
+    function startInlineRename(name) {
+      if (!name) return;
+      fm.renamingName = name;
+      const row = [...document.querySelectorAll("#file-list .file-item")].find((r) => r.dataset.name === name);
+      if (!row) return;
+      const nameSpan = row.querySelector(".item-name");
+      if (!nameSpan) return;
+      const original = nameSpan.textContent;
+      const input = document.createElement("input");
+      input.className = "inline-rename";
+      input.value = original;
+      input.addEventListener("click", (e) => e.stopPropagation());
+      input.addEventListener("keydown", async (e) => {
+        e.stopPropagation();
+        if (e.key === "Enter") {
+          e.preventDefault();
+          await commitRename(name, input.value);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          fm.renamingName = null;
+          loadFiles();
+        }
+      });
+      input.addEventListener("blur", async () => {
+        if (fm.renamingName === name) await commitRename(name, input.value);
+      });
+      nameSpan.replaceWith(input);
+      input.focus();
+      input.select();
+    }
 
     // Create new file
     async function createNewFile() {
       const name = prompt("New file name:");
       if (!name) return;
-      const p = currentPath + "/" + name;
+      const p = joinRel(fm.currentPath, name);
       const res = await fetch("/api/files/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -441,7 +1687,7 @@
     async function createNewFolder() {
       const name = prompt("New folder name:");
       if (!name) return;
-      const p = currentPath + "/" + name;
+      const p = joinRel(fm.currentPath, name);
       const res = await fetch("/api/files/mkdir", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -453,39 +1699,329 @@
     }
 
     // Rename
-    async function renameEntry(oldPath, oldName) {
-      const newName = prompt("Rename to:", oldName);
-      if (!newName || newName === oldName) return;
-      const parentDir = oldPath.substring(0, oldPath.length - oldName.length);
-      const newPath = parentDir + newName;
-      const res = await fetch("/api/files/rename", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ oldPath, newPath }),
+    function normalizeUploadRelPath(p) {
+      return String(p || "")
+        .replace(/\\/g, "/")
+        .replace(/^\/+/, "")
+        .replace(/^\.\/+/, "")
+        .replace(/\/+/g, "/");
+    }
+
+    function setUploadProgressState({ visible, percent = 0, text = "Uploading..." }) {
+      const wrap = $("file-upload-progress");
+      const fill = $("file-upload-fill");
+      const pct = $("file-upload-percent");
+      const label = $("file-upload-text");
+      if (!wrap || !fill || !pct || !label) return;
+
+      if (visible) wrap.classList.add("show");
+      else wrap.classList.remove("show");
+
+      const safePct = Math.max(0, Math.min(100, Math.round(percent)));
+      fill.style.width = `${safePct}%`;
+      pct.textContent = `${safePct}%`;
+      label.textContent = text;
+    }
+
+    function uploadFormWithProgress(url, formData, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", url, true);
+        xhr.responseType = "text";
+
+        xhr.upload.onprogress = (evt) => {
+          if (evt.lengthComputable) {
+            const percent = (evt.loaded / evt.total) * 100;
+            onProgress(percent, evt.loaded, evt.total);
+          } else {
+            onProgress(0, evt.loaded, evt.total);
+          }
+        };
+
+        xhr.onload = () => {
+          let body = {};
+          try {
+            body = xhr.responseText ? JSON.parse(xhr.responseText) : {};
+          } catch {
+            body = { error: xhr.responseText || "Invalid response" };
+          }
+          resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, body });
+        };
+        xhr.onerror = () => reject(new Error("Network error during upload"));
+        xhr.send(formData);
       });
-      const d = await res.json();
-      toast(d.message || d.error);
-      loadFiles();
     }
 
-    // Delete
-    async function deleteFile(p, name) {
-      if (!confirm(`Delete ${name}?`)) return;
-      const res = await fetch(`/api/files?path=${encodeURIComponent(p)}`, { method: "DELETE" });
-      toast((await res.json()).message); loadFiles();
+    function toUploadEntries(files) {
+      return Array.from(files || []).map((f) => {
+        const relRaw = f._relativePath || f.webkitRelativePath || f.name;
+        return { file: f, relativePath: normalizeUploadRelPath(relRaw) || f.name };
+      });
     }
 
-    // Upload files to current dir
-    async function uploadFiles(files) {
+    async function uploadFiles(files, options = {}) {
+      if (fm.isUploading) {
+        toast("Upload already in progress");
+        return;
+      }
+
+      const entries = toUploadEntries(files);
+      const dirPaths = Array.isArray(options.dirPaths) ? options.dirPaths : [];
+      if (!entries.length && !dirPaths.length) return;
+
+      const hasFolders = !!options.forceTreeUpload || dirPaths.length > 0 || entries.some((e) => e.relativePath.includes("/"));
       const form = new FormData();
-      for (const f of files) form.append("file", f);
-      toast(`Uploading ${files.length} file(s)...`);
-      const res = await fetch(`/api/files/upload?path=${encodeURIComponent(currentPath)}`, { method: "POST", body: form });
-      toast((await res.json()).message || "Uploaded");
-      loadFiles();
+      for (const entry of entries) {
+        form.append("file", entry.file);
+        if (hasFolders) form.append("relPath", entry.relativePath);
+      }
+      if (hasFolders) {
+        for (const dirPath of dirPaths) {
+          form.append("dirPath", normalizeUploadRelPath(dirPath));
+        }
+      }
+
+      const dirInfo = dirPaths.length ? ` and ${dirPaths.length} folder(s)` : "";
+      const endpoint = hasFolders ? "/api/files/upload-tree" : "/api/files/upload";
+      const totalText = `Uploading ${entries.length} file(s)${dirInfo}...`;
+
+      fm.isUploading = true;
+      setUploadProgressState({ visible: true, percent: 0, text: totalText });
+
+      try {
+        const result = await uploadFormWithProgress(
+          `${endpoint}?path=${encodeURIComponent(fm.currentPath)}`,
+          form,
+          (percent) => setUploadProgressState({ visible: true, percent, text: totalText }),
+        );
+
+        setUploadProgressState({ visible: true, percent: 100, text: "Upload complete" });
+        toast(result.body.message || result.body.error || "Uploaded");
+        if (result.ok) loadFiles();
+      } catch (err) {
+        toast(err.message || "Upload failed");
+      } finally {
+        fm.isUploading = false;
+        setTimeout(() => setUploadProgressState({ visible: false, percent: 0, text: "Uploading..." }), 1000);
+      }
     }
+
+    function readEntryFile(entry, relBase) {
+      return new Promise((resolve, reject) => {
+        entry.file((file) => {
+          file._relativePath = normalizeUploadRelPath(`${relBase}${file.name}`);
+          resolve([file]);
+        }, reject);
+      });
+    }
+
+    function readAllDirectoryEntries(reader) {
+      return new Promise((resolve, reject) => {
+        const collected = [];
+        function readBatch() {
+          reader.readEntries((entries) => {
+            if (!entries.length) {
+              resolve(collected);
+              return;
+            }
+            collected.push(...entries);
+            readBatch();
+          }, reject);
+        }
+        readBatch();
+      });
+    }
+
+    async function collectEntryTree(entry, relBase = "") {
+      if (entry.isFile) {
+        const files = await readEntryFile(entry, relBase);
+        return { files, dirs: [] };
+      }
+      if (!entry.isDirectory) return { files: [], dirs: [] };
+
+      const currentDir = normalizeUploadRelPath(`${relBase}${entry.name}`);
+      const nextBase = currentDir ? `${currentDir}/` : "";
+      const reader = entry.createReader();
+      const children = await readAllDirectoryEntries(reader);
+
+      const tree = { files: [], dirs: currentDir ? [currentDir] : [] };
+      for (const child of children) {
+        const childTree = await collectEntryTree(child, nextBase);
+        tree.files.push(...childTree.files);
+        tree.dirs.push(...childTree.dirs);
+      }
+      return tree;
+    }
+
+    async function extractDroppedFiles(event) {
+      const items = Array.from(event.dataTransfer?.items || []);
+      if (!items.length) return { files: Array.from(event.dataTransfer?.files || []), dirPaths: [], forceTreeUpload: false };
+
+      const hasEntries = items.some((item) => typeof item.webkitGetAsEntry === "function");
+      if (!hasEntries) return { files: Array.from(event.dataTransfer?.files || []), dirPaths: [], forceTreeUpload: false };
+
+      const files = [];
+      const dirPaths = [];
+      let sawDirectory = false;
+      for (const item of items) {
+        const entry = item.webkitGetAsEntry && item.webkitGetAsEntry();
+        if (!entry) continue;
+        if (entry.isDirectory) sawDirectory = true;
+        const tree = await collectEntryTree(entry, "");
+        files.push(...tree.files);
+        dirPaths.push(...tree.dirs);
+      }
+      return {
+        files,
+        dirPaths: [...new Set(dirPaths)],
+        forceTreeUpload: sawDirectory,
+      };
+    }
+
+    async function handleFileDrop(event) {
+      const payload = await extractDroppedFiles(event);
+      if (!payload.files.length && !payload.dirPaths.length) {
+        toast("No files found in dropped items");
+        return;
+      }
+      uploadFiles(payload.files, {
+        dirPaths: payload.dirPaths,
+        forceTreeUpload: payload.forceTreeUpload,
+      });
+    }
+
+    function setupFileDropZone(el) {
+      el.addEventListener("dragover", (e) => { e.preventDefault(); el.classList.add("dragover"); });
+      el.addEventListener("dragleave", () => el.classList.remove("dragover"));
+      el.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        el.classList.remove("dragover");
+        await handleFileDrop(e);
+      });
+    }
+
     $("file-input").addEventListener("change", (e) => { if (e.target.files.length) uploadFiles(e.target.files); e.target.value = ""; });
-    setupDropZone($("file-drop"), uploadFiles);
+    setupFileDropZone($("file-drop"));
+    $("command-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendServerCommand();
+      }
+    });
+    window.addEventListener("beforeunload", () => {
+      if (logEventSource) logEventSource.close();
+    });
+
+    $("btn-back").addEventListener("click", goBack);
+    $("btn-forward").addEventListener("click", goForward);
+    $("btn-up").addEventListener("click", goUp);
+    $("fm-address").addEventListener("focus", () => updateAddressBar(true));
+    $("fm-address").addEventListener("blur", () => updateAddressBar(false));
+    $("fm-address").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        navigateTo($("fm-address").value, true);
+      }
+    });
+
+    document.querySelectorAll("#view-toggle button[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        fm.viewMode = btn.dataset.view;
+        localStorage.setItem("fm.viewMode", fm.viewMode);
+        loadFiles();
+      });
+    });
+
+    $("file-list").addEventListener("click", (e) => {
+      if (e.target === $("file-list")) clearSelection();
+    });
+    $("file-list").addEventListener("contextmenu", (e) => {
+      if (e.target === $("file-list")) {
+        e.preventDefault();
+        showContextMenu(e.clientX, e.clientY, "background");
+      }
+    });
+
+    $("btn-shortcuts").addEventListener("click", (e) => {
+      e.stopPropagation();
+      $("shortcut-pop").classList.toggle("show");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!$("shortcut-pop").contains(e.target) && e.target !== $("btn-shortcuts")) {
+        $("shortcut-pop").classList.remove("show");
+      }
+      if (!$("fm-context-menu").contains(e.target)) hideContextMenu();
+    });
+    document.addEventListener("scroll", hideContextMenu, true);
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", async (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && fm.editingPath) {
+        e.preventDefault();
+        saveFile();
+        return;
+      }
+
+      if (!isFilesPanelActive()) return;
+
+      if (e.key === "Escape") {
+        if ($("fm-context-menu").classList.contains("show")) {
+          hideContextMenu();
+          return;
+        }
+        if ($("fm-confirm").classList.contains("show")) {
+          closeConfirmDialog("cancel");
+          return;
+        }
+        if (fm.renamingName) {
+          fm.renamingName = null;
+          loadFiles();
+          return;
+        }
+        if (fm.selected.size) {
+          clearSelection();
+          return;
+        }
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        selectAllItems();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "c") {
+        e.preventDefault();
+        copySelection("copy");
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "x") {
+        e.preventDefault();
+        copySelection("cut");
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
+        e.preventDefault();
+        await pasteClipboard();
+        return;
+      }
+      if (e.key === "Delete" && fm.selected.size && !fm.editingPath && !fm.renamingName) {
+        e.preventDefault();
+        await deleteSelected();
+        return;
+      }
+      if (e.key === "F2" && fm.selected.size === 1 && !fm.renamingName) {
+        e.preventDefault();
+        startInlineRename([...fm.selected][0]);
+        return;
+      }
+      if (e.key === "Enter" && fm.selected.size === 1 && !fm.renamingName) {
+        e.preventDefault();
+        const name = [...fm.selected][0];
+        const item = fm.items.find((i) => i.name === name);
+        if (item) openItem(item);
+      }
+    });
 
     // ---- Drag & Drop ----
     function setupDropZone(el, onDrop) {
@@ -496,6 +2032,10 @@
         if (e.dataTransfer.files.length) onDrop(e.dataTransfer.files);
       });
     }
+
+    renderViewButtons();
+    renderNavButtons();
+    updateAddressBar(false);
   </script>
 </body>
 </html>
